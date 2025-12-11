@@ -1,1 +1,11 @@
 <h1>Todo App</h1>
+<input [(ngModel)]="task" type="text" placeholder="Enter a task"/>
+<button (click)="addtask()">Add Task</button>
+
+@for(task of taskList; track task.id) {
+  <ul class="task-list">
+    <li>{{task.id}}</li>
+    <li>{{task.task}}</li>
+    <li><button (click)="deletetask(task.id)">Delete</button></li>
+  </ul>
+}
